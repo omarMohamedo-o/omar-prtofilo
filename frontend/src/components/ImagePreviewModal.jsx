@@ -33,27 +33,29 @@ export default function ImagePreviewModal({
     setCurrentIndex(initialIndex);
   }, [initialIndex, images]);
 
-  // Lock background scrolling without shifting scroll position (prevents jump-to-top under smooth scroll)
+  // Lock background scrolling via events only (never mutates html/body overflow or position,
+  // preventing viewport scroll-container reset caused by html/body height:100% + overflow-x:hidden)
   useEffect(() => {
     if (!open) return;
 
-    const html = document.documentElement;
-    const body = document.body;
-    const prevHtmlOverflow = html.style.overflow;
-    const prevBodyOverflow = body.style.overflow;
-    const prevPaddingRight = body.style.paddingRight;
-    const scrollbarWidth = window.innerWidth - html.clientWidth;
+    const preventScroll = (e) => {
+      e.preventDefault();
+    };
 
-    html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`;
-    }
+    const preventScrollKeys = (e) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener('wheel', preventScroll, { passive: false });
+    window.addEventListener('touchmove', preventScroll, { passive: false });
+    window.addEventListener('keydown', preventScrollKeys, { passive: false });
 
     return () => {
-      html.style.overflow = prevHtmlOverflow;
-      body.style.overflow = prevBodyOverflow;
-      body.style.paddingRight = prevPaddingRight;
+      window.removeEventListener('wheel', preventScroll);
+      window.removeEventListener('touchmove', preventScroll);
+      window.removeEventListener('keydown', preventScrollKeys);
     };
   }, [open]);
 
