@@ -189,6 +189,7 @@ export const education = [
         period: "Sep 2019 – Jul 2024",
         cgpa: "3.2 / 4.0 (Very Good – B+)",
         project: "HistoryVerse – Multilingual AI/AR Museum Guide (Grade: A+)",
+        bookId: "graduation",
         coursework: ["Neural Networks", "Pattern Recognition", "Algorithms", "Numerical Analysis", "Digital Systems Design"]
     }
 ];

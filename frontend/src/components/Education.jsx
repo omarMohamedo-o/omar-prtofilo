@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { BookOpen } from 'lucide-react';
 import {
   titleVariant,
   containerVariant,
@@ -10,7 +11,7 @@ import useIsMobile from '../hooks/useIsMobile';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Education({ isVisible, education = [], themeColor = 'cyan' }) {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const isMobile = useIsMobile();
   const textColor = themeColor === 'purple' ? 'text-purple-400' : 'text-cyan-400';
   const borderHover = themeColor === 'purple'
@@ -76,6 +77,24 @@ export default function Education({ isVisible, education = [], themeColor = 'cya
                   {edu.coursework.map((c, i) => (
                     <span key={i} className="text-[11px] px-2 py-0.5 rounded bg-gray-800/80 text-gray-300 border border-gray-700/50">{c}</span>
                   ))}
+                </div>
+              )}
+
+              {/* Graduation Project Book Action Button */}
+              {edu.bookId && (
+                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-end">
+                  <button
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-3d-book', { detail: { bookId: edu.bookId } }))}
+                    className={`px-3.5 py-1.5 rounded-full border text-xs font-mono font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm active:scale-95 group ${
+                      themeColor === 'purple'
+                        ? 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border-purple-500/40 hover:shadow-purple-500/20'
+                        : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-500/40 hover:shadow-cyan-500/20'
+                    }`}
+                    title={isRTL ? 'عرض وتصفح كتاب مشروع التخرج' : 'Open Graduation Project Book (Grade A+)'}
+                  >
+                    <BookOpen size={14} className="group-hover:scale-110 transition-transform" />
+                    <span>{isRTL ? 'كتاب مشروع التخرج (A+)' : 'Graduation Project Book'}</span>
+                  </button>
                 </div>
               )}
             </motion.div>

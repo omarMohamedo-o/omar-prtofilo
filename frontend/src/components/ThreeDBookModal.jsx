@@ -58,12 +58,30 @@ export const BOOKS_DATA = {
         badgeAr: 'شكر رسمي في الأطروحة الأكاديمية',
         coverColor: 'bg-gradient-to-br from-[#071d2b] via-[#0a2f46] to-[#05141e]',
         borderColor: 'border-cyan-500/60',
+        institutionEn: 'Palestine Polytechnic University',
+        departmentEn: 'Dept. of Computer Science',
+        runningTitleEn: 'AI-Powered Retinal OCT Diagnosis',
+        endFooterEn: 'Palestine Polytechnic University · 2025–2026',
+        summarySubtitleEn: 'Published Academic Thesis Summary',
+        specialPageLabel: { page: 2, text: '⭐ Official Thesis Acknowledgment Citation' },
+        quickJump: {
+            page: 2,
+            labelEn: '⭐ Official Acknowledgment (Page 2)',
+            labelAr: '⭐ الشكر الرسمي (صفحة 2)',
+            titleEn: 'Jump directly to Page 2 where Omar Mohamed is officially acknowledged in the thesis'
+        },
+        citation: {
+            titleEn: 'Official Thesis Acknowledgment Citation',
+            quote: '"Special thanks to Omar Mohamed Abdelsalam Bassiouny Gad, a Software Engineer from Egypt, for his remote support and guidance. His expertise, generosity in sharing knowledge played a significant role in the development and success of this work."',
+            sourceEn: '— Palestine Polytechnic University Thesis Board (Supervisor: Dr. Hashem Tamimi)'
+        },
         pdfUrl: '/Books/AI-Powered%20Retinal%20OCT%20Disease%20Diagnosis%20and%20Analysis%20System.pdf',
         pageImages: {
             basePath: '/Books/retinal-oct-thesis/',
             totalPages: 65,
             prefix: 'page-',
-            ext: '.webp'
+            ext: '.webp',
+            padLength: 2
         },
         chapters: [
             {
@@ -170,12 +188,30 @@ This project stands as a testament to engineering solidarity, knowledge sharing,
         badgeAr: 'درجة A+ (امتياز)',
         coverColor: 'bg-gradient-to-br from-[#0b192e] via-[#0d2342] to-[#081326]',
         borderColor: 'border-amber-500/60',
-        pdfUrl: '/documents/HistoryVerse-Graduation-Expose.pdf',
+        institutionEn: 'Behera Higher Institute of Engineering & Technology',
+        departmentEn: 'Dept. of Computer Engineering',
+        runningTitleEn: 'HistoryVerse: AI & AR Virtual Museum Guide',
+        endFooterEn: 'Behera Higher Institute of Engineering & Technology · June 2024',
+        summarySubtitleEn: 'Graduation Project Thesis Summary',
+        specialPageLabel: { page: 4, text: '📑 Table of Contents' },
+        quickJump: {
+            page: 4,
+            labelEn: '📑 Table of Contents (Page 4)',
+            labelAr: '📑 فهرس المحتويات (صفحة 4)',
+            titleEn: 'Jump directly to Page 4 (Table of Contents) of the graduation project book'
+        },
+        citation: {
+            titleEn: 'Graduation Project Evaluation & Recognition',
+            quote: 'HistoryVerse AR for Museums — Department of Computer Engineering, Behera Higher Institute of Engineering & Technology (June 2024). Awarded Grade A+ (Distinction).',
+            sourceEn: '— Supervisor: Mahmoud Gamal · Student ID: Omar Mohamed Abdelsalam (20063)'
+        },
+        pdfUrl: '/Books/HistoryVerse-Graduation-Book.pdf',
         pageImages: {
-            basePath: '/documents/historyverse-pages/',
-            totalPages: 3,
+            basePath: '/Books/historyverse-thesis/',
+            totalPages: 123,
             prefix: 'page-',
-            ext: '.webp'
+            ext: '.webp',
+            padLength: 3
         },
         chapters: [
             {
@@ -268,7 +304,7 @@ function SinglePage({
                     <span className="italic">Official Academic Research Archive</span>
                 </div>
                 <div className="pt-1 border-t border-black/10 text-[9px] font-serif text-slate-400 text-center">
-                    Palestine Polytechnic University · 2025–2026
+                    {activeBook?.endFooterEn || 'Official Academic Archive'}
                 </div>
             </div>
         );
@@ -290,7 +326,7 @@ function SinglePage({
                 {side === 'left' ? (
                     <>
                         <span className="truncate max-w-[80%] font-medium">
-                            {pageNum === 1 ? 'Palestine Polytechnic University · Title' : `Palestine Polytechnic University · Page ${pageNum}`}
+                            {pageNum === 1 ? `${activeBook?.institutionEn || 'Academic Thesis'} · Title` : `${activeBook?.institutionEn || 'Academic Thesis'} · Page ${pageNum}`}
                         </span>
                         <span className="font-semibold">{pageNum}</span>
                     </>
@@ -300,9 +336,9 @@ function SinglePage({
                         <span className="truncate max-w-[80%] font-medium">
                             {pageNum === 1
                                 ? 'Thesis Cover & Title'
-                                : pageNum === 2
-                                ? '⭐ Official Thesis Acknowledgment Citation'
-                                : `Dept. of Computer Science · Page ${pageNum}`}
+                                : activeBook?.specialPageLabel?.page === pageNum
+                                ? activeBook.specialPageLabel.text
+                                : `${activeBook?.departmentEn || 'Academic Research'} · Page ${pageNum}`}
                         </span>
                     </>
                 )}
@@ -312,7 +348,7 @@ function SinglePage({
             <div className="flex-1 w-full flex items-center justify-center overflow-hidden py-1 pointer-events-none">
                 <img
                     src={src}
-                    alt={`Thesis Page ${pageNum}`}
+                    alt={`${activeBook?.titleEn || 'Thesis'} Page ${pageNum}`}
                     className="w-full h-full object-contain filter contrast-[1.02] shadow-sm select-none pointer-events-none"
                     loading="eager"
                     draggable={false}
@@ -323,7 +359,7 @@ function SinglePage({
             <div className="pt-1 border-t border-black/10 flex items-center justify-between text-[9px] sm:text-[10px] font-serif text-slate-500 select-none pointer-events-none">
                 {side === 'left' ? (
                     <>
-                        <span className="truncate max-w-[80%]">AI-Powered Retinal OCT Diagnosis</span>
+                        <span className="truncate max-w-[80%]">{activeBook?.runningTitleEn || activeBook?.titleEn || 'Graduation Thesis'}</span>
                         <span className="font-mono">{pageNum}</span>
                     </>
                 ) : (
@@ -417,7 +453,8 @@ export default function ThreeDBookModal() {
     const formatPageSrc = useCallback((pageNum) => {
         if (!pageNum || pageNum > totalBookPages) return null;
         const prefix = activeBook?.pageImages?.prefix || 'page-';
-        const padded = String(pageNum).padStart(2, '0');
+        const padLength = activeBook?.pageImages?.padLength || 2;
+        const padded = String(pageNum).padStart(padLength, '0');
         return `${activeBook.pageImages.basePath}${prefix}${padded}${activeBook.pageImages.ext}`;
     }, [activeBook, totalBookPages]);
 
@@ -708,6 +745,7 @@ export default function ThreeDBookModal() {
                 setMobilePage(1);
             }
             setViewMode('pages');
+            setActiveChapterIndex(0);
             setIsOpen(true);
             if (soundEnabled) playPageTurnSound();
         };
@@ -742,10 +780,11 @@ export default function ThreeDBookModal() {
         }
     };
 
-    const jumpToAcknowledgment = () => {
-        // Page 2 is the official acknowledgment page (on Spread 0, right side)
-        setSpreadIndex(0);
-        setMobilePage(2);
+    const jumpToQuickPage = () => {
+        const targetPage = activeBook?.quickJump?.page || 1;
+        setSpreadIndex(Math.floor((targetPage - 1) / 2));
+        setMobilePage(targetPage);
+        setViewMode('pages');
         if (soundEnabled) playPageTurnSound();
     };
 
@@ -776,7 +815,7 @@ export default function ThreeDBookModal() {
             >
                 {/* Background Ambient Glow */}
                 <div className={`absolute w-[600px] h-[600px] rounded-full blur-[160px] opacity-20 pointer-events-none ${
-                    selectedBookId === 'volunteer' ? 'bg-cyan-500' : 'bg-blue-500'
+                    selectedBookId === 'volunteer' ? 'bg-cyan-500' : 'bg-amber-500'
                 }`} />
 
                 {/* ============================================================= */}
@@ -796,7 +835,7 @@ export default function ThreeDBookModal() {
                             <span>🤝</span>
                             <span className="hidden sm:inline">PPU Retinal AI Thesis (Volunteer)</span>
                             <span className="sm:hidden">Retinal Thesis</span>
-                            <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded font-mono">65p</span>
+                            <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded font-mono">{BOOKS_DATA.volunteer.pageImages.totalPages}p</span>
                         </button>
 
                         <button
@@ -810,20 +849,24 @@ export default function ThreeDBookModal() {
                             <span>🎓</span>
                             <span className="hidden sm:inline">HistoryVerse (Graduation A+)</span>
                             <span className="sm:hidden">HistoryVerse</span>
-                            <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded font-mono">3p</span>
+                            <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded font-mono">{BOOKS_DATA.graduation.pageImages.totalPages}p</span>
                         </button>
                     </div>
 
                     {/* Center: View Mode Toggle & Quick Jump */}
                     <div className="flex items-center gap-2">
-                        {selectedBookId === 'volunteer' && (
+                        {activeBook.quickJump && (
                             <button
-                                onClick={jumpToAcknowledgment}
-                                className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/25 transition-all text-xs font-semibold cursor-pointer shadow-sm animate-pulse"
-                                title="Jump directly to Page 2 where Omar Mohamed is officially acknowledged in the thesis"
+                                onClick={jumpToQuickPage}
+                                className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-all text-xs font-semibold cursor-pointer shadow-sm ${
+                                    selectedBookId === 'volunteer'
+                                        ? 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/25 animate-pulse'
+                                        : 'bg-amber-500/15 border-amber-400/40 text-amber-300 hover:bg-amber-500/25'
+                                }`}
+                                title={activeBook.quickJump.titleEn}
                             >
-                                <Bookmark size={13} className="text-cyan-400" />
-                                <span>⭐ Official Acknowledgment (Page 2)</span>
+                                <Bookmark size={13} className={selectedBookId === 'volunteer' ? 'text-cyan-400' : 'text-amber-400'} />
+                                <span>{isRTL ? activeBook.quickJump.labelAr : activeBook.quickJump.labelEn}</span>
                             </button>
                         )}
 
@@ -1289,7 +1332,7 @@ export default function ThreeDBookModal() {
                                                     ? activeBook.chapters[activeChapterIndex].chapterAr
                                                     : activeBook.chapters[activeChapterIndex].chapterEn}
                                             </span>
-                                            <span>Published Academic Thesis Summary</span>
+                                            <span>{activeBook.summarySubtitleEn || 'Academic Thesis Summary'}</span>
                                         </div>
 
                                         <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mb-3">
@@ -1319,19 +1362,27 @@ export default function ThreeDBookModal() {
                                             </div>
                                         )}
 
-                                        {/* Official Acknowledgment Citation */}
-                                        <div className="mt-4 p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-cyan-100">
-                                            <div className="font-bold text-xs uppercase tracking-wider text-cyan-400 mb-1 flex items-center gap-1.5">
-                                                <Award size={14} />
-                                                <span>Official Thesis Acknowledgment Citation</span>
+                                        {/* Official Citation / Recognition Block */}
+                                        {activeBook.citation && (
+                                            <div className={`mt-4 p-4 rounded-xl border ${
+                                                selectedBookId === 'volunteer'
+                                                    ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-100'
+                                                    : 'bg-amber-950/40 border-amber-500/40 text-amber-100'
+                                            }`}>
+                                                <div className={`font-bold text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5 ${
+                                                    selectedBookId === 'volunteer' ? 'text-cyan-400' : 'text-amber-400'
+                                                }`}>
+                                                    <Award size={14} />
+                                                    <span>{activeBook.citation.titleEn}</span>
+                                                </div>
+                                                <p className="text-xs sm:text-sm italic font-serif leading-relaxed">
+                                                    {activeBook.citation.quote}
+                                                </p>
+                                                <div className="text-[11px] text-slate-400 mt-2 font-sans">
+                                                    {activeBook.citation.sourceEn}
+                                                </div>
                                             </div>
-                                            <p className="text-xs sm:text-sm italic font-serif leading-relaxed">
-                                                "Special thanks to Omar Mohamed Abdelsalam Bassiouny Gad, a Software Engineer from Egypt, for his remote support and guidance. His expertise, generosity in sharing knowledge played a significant role in the development and success of this work."
-                                            </p>
-                                            <div className="text-[11px] text-slate-400 mt-2 font-sans">
-                                                — Palestine Polytechnic University Thesis Board (Supervisor: Dr. Hashem Tamimi)
-                                            </div>
-                                        </div>
+                                        )}
                                     </div>
 
                                     <div className="pt-3 border-t border-white/10 flex items-center justify-between">
@@ -1370,7 +1421,7 @@ export default function ThreeDBookModal() {
                     <div className="flex items-center gap-2 w-full sm:w-64">
                         <input
                             type="range"
-                            min={0}
+                            min={isMobile ? 1 : 0}
                             max={isMobile ? totalBookPages : totalSpreads - 1}
                             value={isMobile ? mobilePage : spreadIndex}
                             onChange={(e) => {

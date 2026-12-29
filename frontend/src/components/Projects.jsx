@@ -120,10 +120,10 @@ const Projects = function Projects({ isVisible, projects = [], themeColor = 'cya
                         ? 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border-purple-500/40 hover:shadow-purple-500/20'
                         : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-500/40 hover:shadow-cyan-500/20'
                     }`}
-                    title={isRTL ? 'عرض توثيق مشروع التخرج' : 'Open Bachelor Graduation Project Report (Grade A+)'}
+                    title={isRTL ? 'عرض وتصفح كتاب مشروع التخرج' : 'Open Bachelor Graduation Project Book (Grade A+)'}
                   >
                     <BookOpen size={14} className="group-hover:scale-110 transition-transform" />
-                    <span>{isRTL ? 'مشروع التخرج (Grade A+)' : 'Graduation Project (A+)'}</span>
+                    <span>{isRTL ? 'كتاب مشروع التخرج (A+)' : 'Graduation Project Book (A+)'}</span>
                   </button>
                 </div>
               )}

@@ -538,11 +538,11 @@ export function queryLocalKnowledge(userQuery = '', conversationHistory = []) {
             : "Omar's core technical stack:\n• **AI & LLMs:** RAG architectures, Multi-Agent systems, ChromaDB, LangChain, PyTorch, Faster-Whisper, and SDXL LoRA fine-tuning.\n• **MLOps & Cloud:** Docker, Kubernetes, GitHub Actions CI/CD, Terraform, AWS, Prometheus, and Grafana.\n• **Programming:** Python, C++, Java, Bash · PostgreSQL, MariaDB, and Redis.";
     }
 
-    // Pricing, Rates & ROI
+    // Engagement, Collaboration & Efficiency
     if (q.includes('rate') || q.includes('price') || q.includes('cost') || q.includes('fee') || q.includes('roi') || q.includes('سعر') || q.includes('اسعار') || q.includes('تكلفه') || q.includes('تكلفة') || q.includes('عائد')) {
         return isArabic
-            ? "أسعار الاستشارات الهندسية والعائد المالي (ROI):\n• **الاستشارات التقنية:** 85 إلى 150 دولاراً أمريكياً في الساعة.\n• **مشاريع MLOps/DevOps محددة النطاق:** من 5,000 إلى 25,000 دولار أمريكي.\n• **جلسة استكشافية:** مجانية لمدة 30 دقيقة (بقيمة 150 دولاراً).\n• **العائد المحقق:** توفير 65% إلى 93% من تكاليف واجهات الـ AI التوليدي (أكثر من 15,000 دولار سنوياً)، وتوفير 45,000+ دولار سنوياً للمراكز الطبية بأتمتة التوثيق السريري."
-            : "Omar's consulting rates & verified ROI:\n• **Technical Consulting:** $85 to $150 USD per hour.\n• **Fixed-Scope MLOps/Cloud Deployments:** $5,000 to $25,000 USD per project.\n• **Discovery Consultation:** Complimentary 30-minute session (valued at $150 USD).\n• **Demonstrated ROI:** 65% to 93% reduction in recurring LLM API inference costs (saving $15,000+ USD/yr) and over $45,000 USD annual savings per clinical practice via documentation automation.";
+            ? "تفاصيل التعاون وكفاءة الحلول الهندسية:\n• **نماذج العمل:** متاح عالمياً للوظائف بدوام كامل، والمشاريع التعاقدية (MLOps/DevOps/AI)، والاستشارات التقنية.\n• **تحديد النطاق:** يُحدد نطاق التعاون حسب متطلبات المشروع—يمكنك حجز جلسة استكشافية لمدة 30 دقيقة من الموقع أو التواصل عبر البريد الإلكتروني.\n• **الكفاءة المحققة:** تقليل تكاليف استدلال الذكاء الاصطناعي بنسبة 65% إلى 93%، وتخفيض وقت التوثيق الطبي بنسبة تقارب 70%."
+            : "Engagement & engineering efficiency:\n• **Availability:** Open worldwide for full-time roles, contract MLOps/DevOps/AI architecture, and technical consulting.\n• **Scoping:** Engagement terms are tailored to each project's goals—book a 30-minute discovery call on the site or reach out by email to discuss details.\n• **Demonstrated Impact:** 65% to 93% reduction in recurring AI inference overhead and ~70% reduction in clinical documentation time.";
     }
 
     // Why Hire & Value Proposition
