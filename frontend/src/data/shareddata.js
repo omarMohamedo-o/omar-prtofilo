@@ -104,6 +104,7 @@ export const Experiences = [
         title: "Programming Instructor",
         company: "EYouth",
         logo: "/images/companies/eyouth.png",
+        certificate: "/images/certifications/EY-DECI26-1086_-_Omar_Mohamed_Abdelsalam_Bassiouny_Gad.webp",
         link: "https://eyouthlearning.com/en",
         location: "Cairo, Egypt",
         period: "Apr 2026 – Sep 2026",

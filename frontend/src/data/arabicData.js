@@ -40,6 +40,7 @@ export const arabicExperiences = [
         title: "مدرب برمجة وذكاء اصطناعي",
         company: "EYouth",
         logo: "/images/companies/eyouth.png",
+        certificate: "/images/certifications/EY-DECI26-1086_-_Omar_Mohamed_Abdelsalam_Bassiouny_Gad.webp",
         link: "https://eyouthlearning.com/en",
         location: "مصر",
         period: "أبريل 2026 – سبتمبر 2026",
