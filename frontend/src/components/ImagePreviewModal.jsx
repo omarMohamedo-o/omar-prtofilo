@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -26,7 +26,6 @@ export default function ImagePreviewModal({
   onClose,
   alt = 'Image Preview'
 }) {
-  const scrollYRef = useRef(0);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
   // Reset index when images change
@@ -34,19 +33,33 @@ export default function ImagePreviewModal({
     setCurrentIndex(initialIndex);
   }, [initialIndex, images]);
 
-  // Handle keyboard navigation and scroll lock
+  // Lock background scrolling without shifting scroll position (prevents jump-to-top under smooth scroll)
   useEffect(() => {
     if (!open) return;
 
-    // Capture current scroll position
-    scrollYRef.current = window.scrollY || document.documentElement.scrollTop || 0;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevPaddingRight = body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
 
-    // Lock scroll by fixing body at current position
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollYRef.current}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.overflow = 'hidden';
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.paddingRight = prevPaddingRight;
+    };
+  }, [open]);
+
+  // Handle keyboard navigation
+  useEffect(() => {
+    if (!open) return;
 
     const handleKeyDown = (e) => {
       switch (e.key) {
@@ -65,17 +78,7 @@ export default function ImagePreviewModal({
     };
 
     window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      // Restore scroll
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.overflow = '';
-      window.scrollTo(0, scrollYRef.current);
-    };
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, images.length, onClose]);
 
   // Handle navigation
@@ -97,7 +100,7 @@ export default function ImagePreviewModal({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 flex items-center justify-center p-4 sm:p-8 overscroll-contain touch-none"
           style={{ zIndex: 999999 }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
